@@ -1,0 +1,43 @@
+{
+  "name": "mastersherkulov.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio of Farrukh (Master) Sherkulov, built with Nuxt and the Portfly API",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt generate",
+    "preview": "nuxt preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm run test",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "^5.3.1",
+    "@nuxt/icon": "^2.6.5",
+    "@nuxtjs/color-mode": "^4.2.0",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.2"
+  },
+  "devDependencies": {
+    "@iconify-json/bx": "^1.2.3",
+    "@iconify-json/bxl": "^1.2.4",
+    "@iconify-json/bxs": "^1.2.3",
+    "@iconify-json/devicon": "^1.2.92",
+    "@iconify-json/logos": "^1.2.21",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "@nuxt/eslint": "^1.17.0",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.2"
+  }
+}

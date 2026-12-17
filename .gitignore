@@ -1,0 +1,20 @@
+# Nuxt
+.nuxt
+.output
+.data
+.cache
+dist
+
+# Dependencies
+node_modules
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Tooling
+*.log
+.DS_Store
+.idea
+.vscode
