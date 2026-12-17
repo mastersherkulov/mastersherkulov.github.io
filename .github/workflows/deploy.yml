@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # The site is static, so a nightly build picks up profile changes.
-    - cron: '0 1 * * *'
+    # The site is static, so an hourly build picks up profile changes.
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:

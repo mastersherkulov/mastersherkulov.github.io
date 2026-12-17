@@ -1,35 +1,22 @@
 <script setup lang="ts">
-const { fullName, educations, awards } = await useProfile()
+const profile = await useProfile()
+const { fullName, educations, awards } = profile
+const { siteUrl } = useRuntimeConfig().public
 
 usePageSeo({
-  title: 'Education and Successes',
-  description: `Educational institutions and successes of ${fullName}.`,
+  title: 'Education and Certificates',
+  description: `${fullName}: ${awards.length} certificates and awards, and education at `
+    + `${formatList(educations.map(({ institution }) => institution))}.`,
 })
+useStructuredData(buildCredentials(profile, siteUrl))
 </script>
 
 <template>
   <PageSection
     title="Education"
-    description="educational institutions and my successes"
+    description="education, certificates and awards"
   >
-    <h2 class="section-title">
-      Education history
-    </h2>
-    <EducationCard
-      v-for="education in educations"
-      :key="education.id"
-      :education="education"
-    />
-
-    <h2 class="section-title successes">
-      Successes
-    </h2>
+    <EducationPath :educations="educations" />
     <AwardGallery :awards="awards" />
   </PageSection>
 </template>
-
-<style scoped>
-.successes {
-  margin-top: 45px;
-}
-</style>

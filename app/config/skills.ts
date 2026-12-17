@@ -8,6 +8,9 @@ export const SKILL_GROUPS = [
   'Technologies',
 ] as const
 
+/** Levels of the API, from the lowest. */
+export const SKILL_LEVELS = ['beginner', 'intermediate', 'advanced', 'expert']
+
 export type SkillGroupName = (typeof SKILL_GROUPS)[number]
 
 export interface SkillMeta {

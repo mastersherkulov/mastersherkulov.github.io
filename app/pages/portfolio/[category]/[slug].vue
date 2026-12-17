@@ -9,11 +9,22 @@ if (!project) {
   throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true })
 }
 
+const { siteUrl } = useRuntimeConfig().public
+const summary = project.description || `${project.name}, a project by ${fullName}.`
+const technologies = project.skills.length > 0
+  ? `Technologies: ${formatList(project.skills.map(({ name }) => name))}.`
+  : ''
+
 usePageSeo({
   title: project.name,
-  description: project.description || `${project.name}, a project by ${fullName}.`,
+  description: `${summary} ${technologies}`.trim(),
   image: project.cover,
+  parents: [
+    { name: 'Portfolio', path: '/portfolio' },
+    { name: project.category.name, path: categoryPath(project.category) },
+  ],
 })
+useStructuredData(buildProject(project, siteUrl))
 </script>
 
 <template>

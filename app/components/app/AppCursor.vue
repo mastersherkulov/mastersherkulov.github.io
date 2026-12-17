@@ -62,7 +62,9 @@ html.has-custom-cursor .cursor {
 }
 
 .cursor--hover .cursor__ring {
+  border-color: var(--text-color-0);
   border-radius: 7px;
+  mix-blend-mode: normal;
 }
 
 .cursor--hover .cursor__dot {

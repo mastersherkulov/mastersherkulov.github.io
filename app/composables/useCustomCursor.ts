@@ -6,6 +6,12 @@ const RING_SIZE = 33
 const MAGNETIC_SELECTOR = '[data-magnetic]'
 const ACTIVE_CLASS = 'has-custom-cursor'
 
+/** Corners of the element itself; square ones are left to the stylesheet. */
+function getCornerRadius(element: Element) {
+  const { borderRadius } = getComputedStyle(element)
+  return borderRadius === '0px' ? '' : borderRadius
+}
+
 /**
  * Replaces the system cursor with a dot and a ring that snaps around
  * `[data-magnetic]` elements. Touch devices keep their native behaviour.
@@ -13,11 +19,12 @@ const ACTIVE_CLASS = 'has-custom-cursor'
 export function useCustomCursor(ring: ElementRef, dot: ElementRef) {
   const isHovering = ref(false)
 
-  function placeRing(left: number, top: number, width: number, height: number) {
+  function placeRing(left: number, top: number, width: number, height: number, borderRadius = '') {
     Object.assign(ring.value!.style, {
       transform: `translate(${left}px, ${top}px)`,
       width: `${width}px`,
       height: `${height}px`,
+      borderRadius,
     })
   }
 
@@ -28,7 +35,7 @@ export function useCustomCursor(ring: ElementRef, dot: ElementRef) {
 
     if (magnet) {
       const { left, top, width, height } = magnet.getBoundingClientRect()
-      placeRing(left, top, width, height)
+      placeRing(left, top, width, height, getCornerRadius(magnet))
     }
     else {
       placeRing(clientX - RING_SIZE / 2, clientY - RING_SIZE / 2, RING_SIZE, RING_SIZE)

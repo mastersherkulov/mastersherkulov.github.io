@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { HOBBIES, SITE } from '~/config/site'
 
-const { fullName, photo, bio } = await useProfile()
+const profile = await useProfile()
+const { fullName, photo, bio } = profile
+const { siteUrl } = useRuntimeConfig().public
+const faqs = buildFaqs(profile)
 
 usePageSeo({
-  title: 'About',
-  description: `Full information about ${fullName}.`,
+  title: `About ${fullName}`,
+  description: bio,
 })
+useStructuredData(buildProfilePage(profile, siteUrl), buildFaqPage(faqs))
 </script>
 
 <template>
@@ -42,6 +46,11 @@ usePageSeo({
     </div>
 
     <SocialLinks />
+
+    <h2 class="section-title faq-title">
+      Questions &amp; Answers
+    </h2>
+    <FaqList :faqs="faqs" />
 
     <h2 class="section-title hobbies-title">
       Hobbies &amp; Interests
@@ -99,6 +108,7 @@ usePageSeo({
   word-spacing: 7px;
 }
 
+.faq-title,
 .hobbies-title {
   margin-top: 72px;
 }

@@ -1,17 +1,31 @@
+import type { Project } from '#shared/types/profile'
 import { listCategories } from '#shared/utils/projects'
-import { categoryPath, projectPath } from '#shared/utils/paths'
+import { categoryPath, pageUrl, projectPath } from '#shared/utils/paths'
 
-const STATIC_PATHS = ['', '/portfolio', '/employment', '/education', '/skills', '/contact', '/about']
+/** Pages whose content has no modification date. */
+const UNDATED_PATHS = ['/employment', '/education', '/skills', '/contact', '/about']
+
+function getLatestUpdate(projects: Project[]): string | undefined {
+  return projects.map(({ updatedAt }) => updatedAt).toSorted().at(-1)
+}
 
 export default defineEventHandler(async (event) => {
   const { siteUrl } = useRuntimeConfig().public
   const { projects } = await getProfile()
 
-  const urls = [
-    ...STATIC_PATHS,
-    ...listCategories(projects).map(categoryPath),
-    ...projects.map(projectPath),
-  ].map(path => `  <url><loc>${new URL(`${path}/`, siteUrl).href}</loc></url>`)
+  const pages: { path: string, updatedAt?: string }[] = [
+    ...['/', '/portfolio'].map(path => ({ path, updatedAt: getLatestUpdate(projects) })),
+    ...UNDATED_PATHS.map(path => ({ path })),
+    ...listCategories(projects).map(category => ({
+      path: categoryPath(category),
+      updatedAt: getLatestUpdate(projects.filter(project => project.category.slug === category.slug)),
+    })),
+    ...projects.map(project => ({ path: projectPath(project), updatedAt: project.updatedAt })),
+  ]
+  const urls = pages.map(({ path, updatedAt }) => {
+    const lastModified = updatedAt ? `<lastmod>${updatedAt}</lastmod>` : ''
+    return `  <url><loc>${pageUrl(path, siteUrl)}</loc>${lastModified}</url>`
+  })
 
   setResponseHeader(event, 'content-type', 'application/xml; charset=utf-8')
   return [

@@ -18,6 +18,7 @@ export interface PortflyExperience {
   end_date: string | null
   is_current: boolean
   tasks: string[]
+  skills: PortflyTerm[]
 }
 
 export interface PortflyEducation {
@@ -37,7 +38,9 @@ export interface PortflyProject {
   url: string
   profession: PortflyTerm | null
   start_date: string
+  updated_at: string
   is_draft: boolean
+  in_cv: boolean
   skills: PortflyTerm[]
   cover: string | null
   photos: { photo: string, order: number }[]
@@ -45,9 +48,12 @@ export interface PortflyProject {
 
 export interface PortflyAward {
   id: number
+  kind: string
   name: string
   organization: string
   photo: string | null
+  credential_id: string
+  skills: PortflyTerm[]
   issued_date: string | null
   url: string
 }
@@ -59,7 +65,7 @@ export interface PortflyProfile {
   }
   bio: string
   professions: PortflyTerm[]
-  skills: { skill: PortflyTerm, level: string }[]
+  skills: { skill: PortflyTerm, level: string, years: number | null }[]
   experiences: PortflyExperience[]
   educations: PortflyEducation[]
   projects: PortflyProject[]

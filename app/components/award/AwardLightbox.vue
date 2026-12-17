@@ -53,30 +53,28 @@ onBeforeUnmount(() => {
   position: fixed;
   inset: 0;
   z-index: 99;
-  padding: 32px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  padding: 24px 18px;
   background-color: var(--nav-menu-back-color);
   backdrop-filter: blur(13px);
 }
 
 .lightbox__photo {
-  width: 100%;
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   object-fit: contain;
 }
 
 .lightbox__title {
-  position: fixed;
-  bottom: 45px;
-  left: 50%;
-  width: max-content;
-  max-width: calc(100vw - 36px);
-  padding: 12px;
+  padding: 10px 18px;
   margin: 0;
   text-align: center;
   background-color: var(--caption-back-color);
   border-radius: 7px;
   box-shadow: 0 1px 13px 0 var(--caption-shadow-color);
-  transform: translateX(-50%);
 }
 
 .lightbox__close {

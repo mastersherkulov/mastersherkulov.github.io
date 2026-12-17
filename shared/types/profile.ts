@@ -11,12 +11,15 @@ export interface Skill {
 export interface RatedSkill extends Skill {
   /** Proficiency as named by the API, e.g. "expert". */
   level: string
+  /** Years of experience. */
+  years: number | null
 }
 
 export interface Position {
   id: number
   title: string
   tasks: string[]
+  skills: Skill[]
   startDate: string
   endDate: string | null
   isCurrent: boolean
@@ -47,6 +50,9 @@ export interface Project {
   description: string
   url: string | null
   startDate: string
+  updatedAt: string
+  /** Marked on Portfly as part of the CV; such projects are shown first. */
+  inCv: boolean
   category: Category
   skills: Skill[]
   cover: string | null
@@ -55,10 +61,15 @@ export interface Project {
 
 export interface Award {
   id: number
+  /** Type chosen on Portfly, e.g. "cert" or "award". */
+  kind: string
   name: string
   organization: string
   photo: string | null
+  /** Number given by the issuer. */
+  credentialId: string | null
   issuedDate: string | null
+  skills: Skill[]
   /** Page where the issuer confirms the award. */
   url: string | null
 }

@@ -30,7 +30,7 @@ Portfly media ──────────────────────
 
 The browser only talks to this site. `/api/profile.json` and `/media/**` proxy the upstream
 source during development, and `npm run build` saves their responses as static files.
-Profile changes therefore appear after the next build; the deploy workflow runs one every night.
+Profile changes therefore appear after the next build; the deploy workflow runs one every hour.
 
 ## Structure
 
@@ -41,7 +41,7 @@ app/
   config/       Content the API does not provide: navigation, contacts, hobbies, skill icons
   pages/        Routes
   utils/        Pure helpers
-server/         Upstream client, mapper, media proxy, sitemap and robots.txt
+server/         Upstream client, mapper, media proxy, sitemap, robots.txt and llms.txt
 shared/         Types and helpers used by both sides
 test/           Unit tests
 ```

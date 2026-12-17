@@ -22,16 +22,7 @@ defineProps<{
       <DetailsHeading icon="bx:grid-alt">
         Skills
       </DetailsHeading>
-      <ul class="details__skills list-reset">
-        <li
-          v-for="skill in project.skills"
-          :key="skill.slug"
-          class="details__skill"
-          data-magnetic
-        >
-          <SkillIcon :slug="skill.slug" /> {{ skill.name }}
-        </li>
-      </ul>
+      <SkillList :skills="project.skills" />
     </template>
 
     <DetailsHeading icon="bx:group">
@@ -78,26 +69,6 @@ defineProps<{
 
 .details__text {
   margin: 0;
-}
-
-.details__skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.details__skill {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  padding: 6px 15px 6px 11px;
-  font-size: 14px;
-  background-color: var(--back-color-2);
-  border-radius: 7px;
-}
-
-.details__skill .iconify {
-  font-size: 22px;
 }
 
 .details__open {

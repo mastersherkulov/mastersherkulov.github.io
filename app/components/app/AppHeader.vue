@@ -7,6 +7,9 @@ const isMenuOpen = ref(false)
 
 const isHome = computed(() => route.path === HOME_PATH)
 
+/** Pages below a section, e.g. a project, belong to its menu item too. */
+const isInSection = (path: string) => `${route.path}/`.startsWith(`${path}/`)
+
 watch(() => route.path, () => {
   isMenuOpen.value = false
 })
@@ -77,7 +80,7 @@ watch(() => route.path, () => {
             <NuxtLink
               :to="to"
               class="nav__link"
-              exact-active-class="nav__link--active"
+              :class="{ 'nav__link--active': isInSection(to) }"
               data-magnetic
             >
               {{ label }}
@@ -167,7 +170,6 @@ watch(() => route.path, () => {
 }
 
 .nav__link--active {
-  pointer-events: none;
   background-color: var(--nav-back-active-color);
   border-bottom-color: var(--nav-border-active-color);
 }

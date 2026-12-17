@@ -1,14 +1,15 @@
 <script setup lang="ts">
-import { INTRO_PHRASES } from '~/config/site'
+import { INTRO_PHRASES, SITE } from '~/config/site'
 
-const { fullName, projects } = await useProfile()
+const { fullName, professions, projects } = await useProfile()
 
 const firstName = fullName.split(' ')[0]
 const projectNames = projects.map(({ shortName }) => shortName)
 
 usePageSeo({
-  title: 'Portfolio & Personal page',
-  description: `Complete information about ${fullName}: projects, education, work experience and skills.`,
+  title: [fullName, professions[0]].filter(Boolean).join(', '),
+  description: `${fullName} is a ${formatList(professions)} based in ${SITE.location}. `
+    + `See ${projects.length} projects, skills, work experience and certificates.`,
 })
 </script>
 

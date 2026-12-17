@@ -10,7 +10,9 @@ function createProject(overrides: Partial<PortflyProject> = {}): PortflyProject 
     url: '',
     profession: { slug: 'full-stack-developer', name: 'Full Stack Developer' },
     start_date: '2025-08-01',
+    updated_at: '2025-09-01T00:00:00Z',
     is_draft: false,
+    in_cv: false,
     skills: [],
     cover: null,
     photos: [],
@@ -28,6 +30,7 @@ function createExperience(overrides: Partial<PortflyExperience> = {}): PortflyEx
     end_date: null,
     is_current: true,
     tasks: [],
+    skills: [],
     ...overrides,
   }
 }
@@ -103,16 +106,16 @@ describe('mapProfile', () => {
     expect(projects[0]!.description).toBe('NotBusyBot is a Telegram bot.')
   })
 
-  it('keeps skill levels', () => {
+  it('keeps skill levels and years', () => {
     const { skills } = mapProfile(createProfile({
-      skills: [{ skill: { slug: 'python', name: 'Python' }, level: 'expert' }],
+      skills: [{ skill: { slug: 'python', name: 'Python' }, level: 'expert', years: 10 }],
     }))
 
-    expect(skills).toEqual([{ slug: 'python', name: 'Python', level: 'expert' }])
+    expect(skills).toEqual([{ slug: 'python', name: 'Python', level: 'expert', years: 10 }])
   })
 
   it('maps award dates and turns empty links into null', () => {
-    const award = { id: 1, name: 'CSS', organization: 'HackerRank', photo: null, issued_date: null, url: '' }
+    const award = { id: 1, kind: 'cert', name: 'CSS', organization: 'HackerRank', photo: null, credential_id: '', skills: [], issued_date: null, url: '' }
     const { awards } = mapProfile(createProfile({
       awards: [award, { ...award, id: 2, issued_date: '2023-01-23', url: 'https://example.com/css' }],
     }))

@@ -1,47 +1,21 @@
 <script setup lang="ts">
-const { fullName, skills } = await useProfile()
+const profile = await useProfile()
+const { fullName, skills, projects } = profile
 
-const groups = groupSkills(skills)
+const skillNames = groupSkills(rankSkills(skills, projects))
+  .flatMap(group => group.skills.map(({ name }) => name))
 
 usePageSeo({
   title: 'Skills',
-  description: `IT (programming) skills of ${fullName}.`,
+  description: `Skills of ${fullName} with proficiency levels: ${formatList(skillNames)}.`,
 })
 </script>
 
 <template>
   <PageSection
     title="Skills"
-    description="programming skills"
+    description="choose a skill to see where I used it"
   >
-    <section
-      v-for="group in groups"
-      :key="group.name"
-    >
-      <h2 class="group-title">
-        {{ group.name }}
-      </h2>
-      <SkillGrid :skills="group.skills" />
-    </section>
+    <SkillExplorer :profile="profile" />
   </PageSection>
 </template>
-
-<style scoped>
-.group-title {
-  position: relative;
-  padding-left: 21px;
-  margin: 63px 0 27px;
-  font-size: 21px;
-}
-
-.group-title::before {
-  position: absolute;
-  top: 25%;
-  left: 0;
-  width: 12px;
-  height: 12px;
-  content: '';
-  background-color: var(--text-color-0);
-  border-top-left-radius: 100px;
-}
-</style>

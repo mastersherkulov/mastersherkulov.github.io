@@ -64,7 +64,7 @@ export default defineNuxtConfig({
       crawlLinks: true,
       failOnError: true,
       ignore: [isDuplicateOfDirectory],
-      routes: ['/', '/api/profile.json', '/robots.txt', '/sitemap.xml'],
+      routes: ['/', '/api/profile.json', '/robots.txt', '/sitemap.xml', '/llms.txt'],
     },
   },
 
@@ -74,7 +74,8 @@ export default defineNuxtConfig({
 
   icon: {
     mode: 'svg',
-    provider: 'none',
+    // Used in development only, for icons added while the server runs. The generated site bundles them all.
+    provider: 'server',
     fallbackToApi: false,
     clientBundle: {
       scan: { globInclude: ['app/**/*.{vue,ts}'], globExclude: [] },

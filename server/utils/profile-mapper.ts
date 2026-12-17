@@ -20,7 +20,7 @@ export function mapProfile(source: PortflyProfile): Profile {
     photo: toMediaPath(source.user.photo),
     bio: source.bio,
     professions: source.professions.map(({ name }) => name),
-    skills: source.skills.map(({ skill, level }) => ({ ...mapTerm(skill), level })),
+    skills: source.skills.map(({ skill, level, years }) => ({ ...mapTerm(skill), level, years })),
     employers: groupByEmployer(source.experiences),
     educations: source.educations.map(mapEducation),
     projects: mapProjects(source.projects),
@@ -46,6 +46,7 @@ function groupByEmployer(experiences: PortflyExperience[]): Employer[] {
       id: experience.id,
       title: experience.title,
       tasks: experience.tasks,
+      skills: experience.skills.map(mapTerm),
       startDate: experience.start_date,
       endDate: experience.end_date,
       isCurrent: experience.is_current,
@@ -71,9 +72,12 @@ function mapEducation(education: PortflyEducation): Education {
 function mapAward(award: PortflyAward): Award {
   return {
     id: award.id,
+    kind: award.kind,
     name: award.name,
     organization: award.organization,
     photo: award.photo && toMediaPath(award.photo),
+    credentialId: award.credential_id || null,
+    skills: award.skills.map(mapTerm),
     issuedDate: award.issued_date,
     url: award.url || null,
   }
@@ -101,6 +105,8 @@ function mapProjects(projects: PortflyProject[]): Project[] {
         description: project.desc.replace(LEADING_HIDDEN_CONTACT, shortName),
         url: project.url || null,
         startDate: project.start_date,
+        updatedAt: project.updated_at,
+        inCv: project.in_cv,
         category: project.profession ? mapTerm(project.profession) : UNCATEGORIZED,
         skills: project.skills.map(mapTerm),
         cover: project.cover && toMediaPath(project.cover),
