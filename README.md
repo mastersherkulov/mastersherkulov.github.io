@@ -51,5 +51,6 @@ To give a new skill its icon and group, add its slug to [app/config/skills.ts](a
 ## Deployment
 
 [deploy.yml](.github/workflows/deploy.yml) publishes `main` to GitHub Pages. In the repository
-settings, set **Pages → Source** to **GitHub Actions**. Yandex.Metrika is enabled by the optional
-`METRIKA_ID` repository variable.
+settings, set **Pages → Source** to **GitHub Actions**. The site is served from
+`mastersherkulov.com` (**Pages → Custom domain**). Yandex.Metrika and Google Analytics are enabled
+by the optional `METRIKA_ID` and `GA_ID` repository variables.
