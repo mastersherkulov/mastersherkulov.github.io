@@ -44,8 +44,9 @@ export default defineNuxtConfig({
       username: 'sherkulov',
     },
     public: {
-      siteUrl: 'https://mastersherkulov.github.io',
+      siteUrl: 'https://mastersherkulov.com',
       metrikaId: '',
+      gaId: '',
     },
   },
 
